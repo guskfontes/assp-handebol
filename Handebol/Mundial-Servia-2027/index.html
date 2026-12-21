@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>World Deaf Handball Championships 2027 — Guia do Atleta</title>
+  <style>
+    :root {
+      --bg-base: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-elevated: #263349;
+      --bg-glass: rgba(15, 23, 42, 0.9);
+      --border: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-sky: #38bdf8;
+      --accent-sky-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.14);
+      --shadow-lg: 0 24px 48px -12px rgba(2, 6, 23, 0.7);
+      --shadow-sm: 0 4px 12px rgba(2, 6, 23, 0.35);
+      --btn-text: #0f172a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-width: 1080px;
+    }
+
+    :root[data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(248, 250, 252, 0.92);
+      --border: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-sky: #0284c7;
+      --accent-sky-soft: rgba(2, 132, 199, 0.1);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.1);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.1);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --btn-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    @keyframes staggerUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    @keyframes receiptPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       KEYFRAMES DA VIAGEM COMPLETA: BRASIL -> SÉRVIA (BEG) -> TRK ZLATIBOR
+       ========================================================= */
+    @keyframes athletesBoardBrazil {
+      0%   { opacity: 1; transform: translateX(-14px); }
+      10%  { opacity: 1; transform: translateX(8px); }
+      15%  { opacity: 0; transform: translateX(14px) scale(0.7); }
+      95%  { opacity: 0; }
+      100% { opacity: 1; transform: translateX(-14px); }
+    }
+
+    @keyframes planeFlyRoute {
+      0%, 10% {
+        left: 10%;
+        bottom: 66px;
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(-18deg) scale(0.95);
+      }
+      28% {
+        left: 31%;
+        bottom: 148px;
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(0deg) scale(1.08);
+      }
+      45% {
+        left: 50%;
+        bottom: 66px;
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(14deg) scale(0.95);
+      }
+      50% {
+        left: 52%;
+        bottom: 62px;
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(0deg) scale(0.92);
+      }
+      58%, 100% {
+        left: 52%;
+        bottom: 62px;
+        opacity: 0;
+        transform: translate(-50%, 0) rotate(0deg) scale(0.8);
+      }
+    }
+
+    @keyframes flightArcReveal {
+      0%, 10% { stroke-dashoffset: 360; opacity: 0.35; }
+      46%     { stroke-dashoffset: 0; opacity: 1; }
+      60%, 100% { stroke-dashoffset: 0; opacity: 0.3; }
+    }
+
+    @keyframes athletesTransferBeg {
+      0%, 46% { opacity: 0; transform: translateX(-10px) scale(0.8); }
+      50%     { opacity: 1; transform: translateX(0px) scale(1); }
+      56%     { opacity: 1; transform: translateX(14px) scale(1); }
+      60%, 100% { opacity: 0; transform: translateX(20px) scale(0.75); }
+    }
+
+    @keyframes busBelgradeToZlatibor {
+      0%, 54% {
+        left: 54%;
+        opacity: 0.55;
+        transform: translate(-50%, 0px);
+      }
+      58% {
+        left: 54%;
+        opacity: 1;
+        transform: translate(-50%, 0px);
+      }
+      70% {
+        left: 69%;
+        opacity: 1;
+        transform: translate(-50%, -2px);
+      }
+      82% {
+        left: 83%;
+        opacity: 1;
+        transform: translate(-50%, -1.5px);
+      }
+      89%, 96% {
+        left: 91%;
+        opacity: 1;
+        transform: translate(-50%, 0px);
+      }
+      100% {
+        left: 54%;
+        opacity: 0.55;
+        transform: translate(-50%, 0px);
+      }
+    }
+
+    @keyframes athletesArriveZlatibor {
+      0%, 88% { opacity: 0; transform: translateY(6px) scale(0.8); }
+      91%, 97% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes roadTrackProgress {
+      0%, 56% { width: 0%; }
+      89%, 96% { width: 100%; }
+      100% { width: 0%; }
+    }
+
+    @keyframes roadDashedMove {
+      from { background-position: 0 0; }
+      to { background-position: -36px 0; }
+    }
+
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(16px); }
+    }
+
+    @keyframes destCelebrate {
+      0%, 86% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+      91% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.35); }
+      97% { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(52, 211, 153, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .floating-theme {
+      position: fixed;
+      top: 1.1rem;
+      right: 1.25rem;
+      z-index: 150;
+    }
+
+    .theme-toggle {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-sky);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition:
+        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.is-visible { display: block; }
+    .page-view.is-active { opacity: 1; transform: translateY(0) scale(1); }
+
+    .transition-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .transition-curtain.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .curtain-spinner {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      animation: spinSlow 2.4s linear infinite;
+      display: block;
+    }
+
+    .curtain-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-sky);
+    }
+
+    /* =========================================================
+       PÁGINA 1: APRESENTAÇÃO (APENAS SÍMBOLO ICSD CENTRALIZADO)
+       ========================================================= */
+    #page-intro.is-visible {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.25rem 2.5rem;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.45rem;
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #ef4444 0%, #eab308 33%, #22c55e 66%, #2563eb 100%);
+    }
+
+    .stagger-1 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .stagger-2 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .stagger-3 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .stagger-4 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+    .stagger-5 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both; }
+    .stagger-6 { animation: staggerUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both; }
+
+    .emblem-arena {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icsd-emblem-img {
+      width: 136px;
+      height: 136px;
+      border-radius: 24px;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      display: block;
+      animation: floatSlow 4.5s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s;
+    }
+
+    .icsd-emblem-img:hover {
+      animation-play-state: paused;
+      transform: scale(1.07) rotate(-4deg);
+      border-color: var(--accent-sky);
+    }
+
+    .federation-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .fed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+
+    .fed-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-sky);
+    }
+
+    .fed-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    .intro-kicker {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-sky);
+    }
+
+    .intro-title-block h1 {
+      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 0.35rem;
+    }
+
+    .intro-motto {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.45rem;
+    }
+
+    .countdown-strip {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .cd-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cd-boxes {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .cd-unit {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.35rem 0.65rem;
+      min-width: 60px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .cd-unit:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-sky);
+    }
+
+    .cd-unit strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .event-spotlight {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .spotlight-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+
+    .spotlight-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-sky);
+    }
+
+    .spotlight-box.is-deadline {
+      border-color: var(--accent-amber);
+    }
+
+    .spotlight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-sky-soft);
+      color: var(--accent-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spotlight-icon.amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .spotlight-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .spotlight-main {
+      font-size: 1.22rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-top: 0.15rem;
+    }
+
+    .spotlight-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .btn-enter-dashboard {
+      margin-top: 0.2rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--accent-sky);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 2.25rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 12px 28px -6px rgba(56, 189, 248, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-enter-dashboard::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    .btn-enter-dashboard:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 36px -6px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-enter-dashboard:hover .btn-arrow {
+      transform: translateX(5px);
+    }
+
+    /* =========================================================
+       PÁGINA 2: GUIA DO ATLETA
+       ========================================================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-back {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--accent-sky);
+      color: var(--accent-sky);
+      transform: translateX(-2px);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .brand-mini img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .dashboard-main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .dash-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent-sky);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .banner-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .banner-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .banner-logo:hover {
+      transform: rotate(12deg) scale(1.06);
+    }
+
+    .dash-banner h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .dash-banner p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .live-fx-pill {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 215px;
+    }
+
+    .live-fx-top {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-emerald);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseLive 2s infinite;
+    }
+
+    .live-fx-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .live-fx-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-sky);
+      color: var(--btn-text);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+      transform: translateY(0);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: fadePanel 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .field-control {
+      width: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .field-control:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .fx-auto-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.78rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .fx-auto-box strong {
+      font-size: 1.02rem;
+      color: var(--accent-emerald);
+    }
+
+    .fx-auto-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .receipt-card {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+      border: 2px solid var(--accent-emerald);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .receipt-card.pop {
+      animation: receiptPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .receipt-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .receipt-badge {
+      display: inline-block;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .receipt-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .r-line-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .r-line-label small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .r-line-val {
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .r-line-val small {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .receipt-total-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .total-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .total-brl {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent-emerald);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-usd {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .included-mini {
+      background: var(--accent-sky-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .included-mini strong {
+      color: var(--accent-sky);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    thead { background: var(--bg-elevated); }
+
+    th, td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    tbody tr { transition: background-color 0.2s ease; }
+    tbody tr:hover { background: var(--accent-sky-soft); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .price-brl { display: block; font-weight: 900; color: var(--accent-emerald); }
+    .price-usd { display: block; font-size: 0.78rem; color: var(--text-muted); }
+
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .progress-pill {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .checklist li {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background-color 0.2s;
+    }
+
+    .checklist li:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-sky);
+    }
+
+    .checklist li.checked {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, color 0.2s;
+    }
+
+    .checklist li.checked .check-dot {
+      background: var(--accent-emerald);
+      color: #0f172a;
+      transform: scale(1.12);
+    }
+
+    .alert-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.25s ease;
+    }
+
+    .alert-card:hover { transform: translateY(-3px); }
+    .alert-card.danger { border-top: 4px solid var(--accent-rose); }
+    .alert-card.warning { border-top: 4px solid var(--accent-amber); }
+
+    .alert-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .danger .alert-tag { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .warning .alert-tag { background: var(--accent-amber-soft); color: var(--accent-amber); }
+
+    /* =========================================================
+       1. SIMULAÇÃO VISUAL: BRASIL -> AVIÃO (FRENTE) -> BELGRADO -> ÔNIBUS -> TRK ZLATIBOR
+       ========================================================= */
+    .journey-card {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .journey-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .trip-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .trip-badge {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-sky);
+    }
+
+    .trip-badge.green { color: var(--accent-emerald); }
+
+    .journey-stage {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, rgba(15, 23, 42, 0.5) 75%, rgba(30, 41, 59, 0.95) 75%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    :root[data-theme="light"] .journey-stage {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 75%, #cbd5e1 75%);
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(248, 250, 252, 0.14);
+      border-radius: 999px;
+      animation: cloudDrift 10s ease-in-out infinite;
+    }
+
+    :root[data-theme="light"] .cloud { background: rgba(255, 255, 255, 0.88); }
+
+    .cloud-1 { width: 62px; height: 18px; top: 14px; left: 16%; }
+    .cloud-2 { width: 84px; height: 22px; top: 24px; left: 46%; animation-delay: -3s; }
+    .cloud-3 { width: 58px; height: 16px; top: 16px; left: 76%; animation-delay: -6s; }
+
+    .flight-arc-svg {
+      position: absolute;
+      left: 8%;
+      bottom: 58px;
+      width: 44%;
+      height: 120px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .flight-arc-path {
+      fill: none;
+      stroke: var(--accent-sky);
+      stroke-width: 2.5;
+      stroke-dasharray: 7 6;
+      stroke-dashoffset: 360;
+      animation: flightArcReveal 12s linear infinite;
+    }
+
+    .zlatibor-hills {
+      position: absolute;
+      right: 0;
+      bottom: 58px;
+      width: 38%;
+      height: 92px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Etiqueta de Duração e Distância sobre o trecho BEG -> TRK Zlatibor */
+    .bus-duration-tag {
+      position: absolute;
+      left: 71%;
+      top: 46px;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: var(--bg-base);
+      border: 1px solid var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-node {
+      position: absolute;
+      bottom: 66px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      transform: translateX(-50%);
+    }
+
+    .node-brazil { left: 9%; }
+    .node-beg    { left: 50%; }
+    .node-trk    { left: 91%; }
+
+    .node-label {
+      background: var(--bg-base);
+      border: 2px solid var(--accent-amber);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 0.24rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .node-beg .node-label { border-color: var(--accent-sky); }
+    .node-trk .node-label {
+      border-color: var(--accent-emerald);
+      animation: destCelebrate 12s ease-in-out infinite;
+    }
+
+    .node-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .node-beg .node-dot { background: var(--accent-sky); }
+    .node-trk .node-dot { background: var(--accent-emerald); }
+
+    .athletes-group {
+      position: absolute;
+      bottom: 58px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .athletes-br {
+      left: 6%;
+      animation: athletesBoardBrazil 12s ease-in-out infinite;
+    }
+
+    .athletes-beg {
+      left: 48%;
+      animation: athletesTransferBeg 12s ease-in-out infinite;
+    }
+
+    .athletes-trk {
+      left: 88%;
+      animation: athletesArriveZlatibor 12s ease-in-out infinite;
+    }
+
+    /* Avião apontando para a DIREITA (Brasil -> Sérvia) */
+    .plane-mover {
+      position: absolute;
+      left: 10%;
+      bottom: 66px;
+      z-index: 7;
+      width: 72px;
+      height: 36px;
+      animation: planeFlyRoute 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: drop-shadow(0 8px 12px rgba(2, 6, 23, 0.45));
+    }
+
+    .bus-mover {
+      position: absolute;
+      bottom: 26px;
+      left: 54%;
+      z-index: 7;
+      width: 88px;
+      height: 40px;
+      animation: busBelgradeToZlatibor 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .bus-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheelSpin 0.45s linear infinite;
+    }
+
+    .ground-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      background: #1e293b;
+      border-top: 2px solid #475569;
+    }
+
+    .ocean-band {
+      position: absolute;
+      left: 0;
+      width: 50%;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(14, 165, 233, 0.25) 100%);
+      border-right: 2px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .serbia-road {
+      position: absolute;
+      left: 50%;
+      right: 0;
+      top: 0;
+      bottom: 0;
+    }
+
+    .road-dashes {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56%;
+      height: 4px;
+      transform: translateY(-50%);
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(248, 250, 252, 0.45) 0 16px,
+        transparent 16px 32px
+      );
+      animation: roadDashedMove 1s linear infinite;
+    }
+
+    .road-track-base {
+      position: absolute;
+      left: 8%;
+      right: 12%;
+      top: 8px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .road-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-emerald));
+      border-radius: 999px;
+      animation: roadTrackProgress 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .journey-steps-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .j-step {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.84rem;
+    }
+
+    .j-step strong {
+      display: block;
+      color: var(--accent-sky);
+      font-size: 0.86rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .j-step span { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .node-label { font-size: 0.62rem; padding: 0.2rem 0.4rem; }
+      .node-brazil { left: 12%; }
+      .node-trk { left: 88%; }
+      .bus-duration-tag { font-size: 0.64rem; padding: 0.18rem 0.48rem; }
+    }
+
+    /* =========================================================
+       2. MAPA & 3. VÍDEO & 4. FOTOS (NO FINAL)
+       ========================================================= */
+    .map-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .map-bar {
+      padding: 1rem 1.35rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-sky);
+      color: var(--btn-text);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      align-self: flex-start;
+      transition: opacity 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-link.secondary { background: var(--accent-emerald); }
+
+    .btn-link:hover {
+      opacity: 0.94;
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+      background: var(--bg-base);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #050b18;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .video-stage img.video-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .video-stage:hover img.video-thumb {
+      transform: scale(1.02);
+      filter: brightness(0.86);
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.15) 0%, rgba(15,23,42,0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .yt-play-btn {
+      width: 76px;
+      height: 54px;
+      background: #ff0000;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .video-stage:hover .yt-play-btn {
+      transform: scale(1.08);
+      background: #e60000;
+    }
+
+    .yt-play-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: #ffffff;
+      margin-left: 3px;
+    }
+
+    .video-cta-pill {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .trk-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .trk-photo-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .trk-photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-sky);
+    }
+
+    .trk-photo-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trk-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .trk-photo-card:hover .trk-photo-box img { transform: scale(1.05); }
+
+    .trk-photo-tag {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(15, 23, 42, 0.85);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .trk-photo-info {
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .trk-photo-info strong { font-size: 1rem; color: var(--text-primary); }
+    .trk-photo-info span { font-size: 0.84rem; color: var(--text-secondary); }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .pill-list li {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-list li:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-sky);
+      color: var(--text-primary);
+    }
+
+    blockquote {
+      background: var(--bg-base);
+      border-left: 4px solid var(--accent-sky);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 10px 10px 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    blockquote footer {
+      margin-top: 0.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 640px) {
+      .intro-card { padding: 2rem 1.2rem; }
+      .map-frame { height: 300px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .quick-start,.quick-content{margin-bottom:1rem}
+    .quick-start h1{font-size:clamp(1.55rem,5vw,2.5rem);line-height:1.15}
+    .quick-start p,.quick-content p{margin:.75rem 0;line-height:1.6}
+    .quick-date{font-size:1.15rem;color:var(--accent-sky)}
+    .quick-links,.hotel-cards,.route-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.65rem}
+    .quick-links button{min-height:48px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);color:var(--text-primary);font:inherit;font-weight:700;padding:.5rem;cursor:pointer}
+    :is(button,a,input,select,[tabindex]):focus-visible{outline:3px solid var(--accent-sky);outline-offset:3px}
+    #guide-sections,#extras-title{scroll-margin-top:6rem}
+    .tab-btn{min-height:44px}
+    .hotel-cards{display:none}
+    .hotel-card,.route-steps li{border:1px solid var(--border);border-radius:10px;padding:.75rem}
+    .hotel-card ul{list-style:none;margin:.5rem 0 0;padding:0}
+    .hotel-card li+li{border-top:1px solid var(--border);margin-top:.45rem;padding-top:.45rem}
+    .route-steps{padding-left:1.35rem}
+    #travelChecklist{border:0;margin:0;padding:0}
+    #travelChecklist label{display:flex;align-items:center;gap:.65rem;min-height:44px;cursor:pointer}
+    #travelChecklist input{width:1.25rem;height:1.25rem;flex:none}
+    .included-mini a{color:inherit;text-decoration:underline}
+    @media(max-width:640px){.hotel-cards{display:grid}.hotel-table{display:none}.quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body><div style="padding:12px 20px;background:#102e32;color:#fff;font:14px system-ui"><a href="/assp-handebol/Handebol/" style="color:#8ef0db">← Central Handebol 2027</a> · Versão pública sem dados pessoais de atletas</div>
+
+  <div id="transitionCurtain" class="transition-curtain" aria-hidden="true">
+    <img class="curtain-spinner js-icsd-logo" alt="">
+    <div id="curtainLabel" class="curtain-text">Carregando mais informações...</div>
+  </div>
+
+  <!-- =========================================================
+       PÁGINA 1: APRESENTAÇÃO (APENAS SÍMBOLO ICSD)
+       ========================================================= -->
+  <div id="page-intro" class="page-view is-visible is-active">
+    <div class="floating-theme">
+      <button type="button" class="theme-toggle js-theme-toggle" aria-label="Alternar tema claro ou escuro">
+        <span class="js-theme-icon" aria-hidden="true">☀️</span>
+        <span class="js-theme-label">Tema Claro</span>
+      </button>
+    </div>
+
+    <div class="intro-card">
+      <div class="emblem-arena stagger-1">
+        <img class="icsd-emblem-img js-icsd-logo" alt="Ilustração de referência do esporte surdo">
+      </div>
+
+      <div class="federation-pills stagger-2">
+        <span class="fed-badge">
+          <span class="fed-dot" style="background:#38bdf8;"></span>
+          ICSD • International Committee of Sports for the Deaf
+        </span>
+        <span class="fed-badge">
+          <span class="fed-dot" style="background:#ef4444;"></span>
+          SSGS • Sports Association of the Deaf of Serbia
+        </span>
+      </div>
+
+      <div class="intro-title-block stagger-3">
+        <span class="intro-kicker">Campeonato Mundial de Handebol de Surdos</span>
+        <h1>World Deaf Handball Championships 2027</h1>
+        <p class="intro-motto">Sport Unites. Respect Connects. Together We Win.</p>
+      </div>
+
+      <div class="countdown-strip stagger-4" aria-label="Contagem regressiva para o campeonato">
+        <div class="cd-title">
+          <span>⏱️</span>
+          <span>Contagem Regressiva (14 Set 2027)</span>
+        </div>
+        <div class="cd-boxes">
+          <div class="cd-unit"><strong id="cdDays">---</strong><span>Dias</span></div>
+          <div class="cd-unit"><strong id="cdHours">--</strong><span>Horas</span></div>
+          <div class="cd-unit"><strong id="cdMins">--</strong><span>Min</span></div>
+          <div class="cd-unit"><strong id="cdSecs">--</strong><span>Seg</span></div>
+        </div>
+      </div>
+
+      <div class="event-spotlight stagger-5">
+        <div class="spotlight-box">
+          <div class="spotlight-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-label">Data • Mês • Ano</div>
+            <div class="spotlight-main">14 a 25 de Setembro de 2027</div>
+            <div class="spotlight-sub">O PDF tem datas divergentes nas páginas 1 e 7</div>
+          </div>
+        </div>
+
+        <div class="spotlight-box is-deadline">
+          <div class="spotlight-icon amber" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-label">Prazo de Inscrição (CBDS)</div>
+            <div class="spotlight-main">01 de Fevereiro de 2027</div>
+            <div class="spotlight-sub">Boletim CBDS • 06/10/2026</div>
+          </div>
+        </div>
+
+        <div class="spotlight-box">
+          <div class="spotlight-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-label">Local Sede &amp; Arena</div>
+            <div class="spotlight-main">Zlatibor, Sérvia</div>
+            <div class="spotlight-sub">Complexo Esportivo TRK Zlatibor</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="btnOpenDashboard" class="btn-enter-dashboard stagger-6">
+        <span>Entrar no guia do atleta</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PÁGINA 2: GUIA DO ATLETA
+       ========================================================= -->
+  <div id="page-dashboard" class="page-view">
+    <nav class="top-nav" aria-label="Navegação do Guia">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <button type="button" id="btnBackIntro" class="btn-back">← Voltar à apresentação</button>
+          <div class="brand-mini">
+            <img class="js-icsd-logo" alt="">
+            <span>WDHC 2027 • Guia do Atleta</span>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle js-theme-toggle" aria-label="Alternar tema claro ou escuro">
+          <span class="js-theme-icon" aria-hidden="true">☀️</span>
+          <span class="js-theme-label">Tema Claro</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="dashboard-main">
+      <section class="quick-start card" aria-labelledby="guide-title">
+        <h1 id="guide-title" tabindex="-1">Mundial de Handebol de Surdos 2027</h1>
+        <p class="quick-date"><strong>14 a 25 de setembro · Zlatibor, Sérvia</strong></p>
+        <p>Datas de referência nas páginas internas do boletim. Confirme o embarque e o retorno com a delegação antes de reservar.</p>
+        <p><strong>Próxima ação · até 1º de fevereiro</strong><br>Confirme com a comissão quem faz a inscrição e quais documentos você precisa entregar. Essa é a data publicada para a inscrição.</p>
+        <div class="quick-links" aria-label="Atalhos do guia">
+          <button type="button" data-go="tab-alertas">O que preciso fazer</button>
+          <button type="button" data-go="tab-simulador">Quanto vou gastar</button>
+          <button type="button" data-go="tab-local">Como chego lá</button>
+          <button type="button" data-go="tab-incluso">O que o pacote inclui</button>
+        </div>
+      </section>
+      <div class="dash-banner">
+        <div class="banner-brand">
+          <img class="banner-logo js-icsd-logo" alt="Logo ICSD">
+          <div>
+            <h2>ICSD • World Deaf Handball Championships 2027</h2>
+            <p>14–25 de Setembro de 2027 • Zlatibor, Sérvia (SSGS / ICSD) • <strong>Inscrição até 01/02/2027</strong></p>
+          </div>
+        </div>
+
+        <div class="live-fx-pill" aria-live="polite">
+          <div class="live-fx-top">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="fxStatusLabel">Câmbio diário · dólar para real</span>
+          </div>
+          <div class="live-fx-val" id="fxBannerVal">US$ 1,00 = R$ 5,60</div>
+          <div class="live-fx-time" id="fxBannerTime">Buscando cotação do dia…</div>
+        </div>
+      </div>
+
+      <p class="card-sub">Guia informativo · valores de simulação; confirme datas, tarifas e condições com a organização.</p>
+      <div class="tabs-bar" id="guide-sections" role="tablist" aria-label="Seções do Guia do Atleta">
+        <button type="button" class="tab-btn active" id="nav-simulador" role="tab" aria-controls="tab-simulador" tabindex="0" aria-selected="true" data-tab="tab-simulador">
+          1. Simulador &amp; Valores (R$)
+        </button>
+        <button type="button" class="tab-btn" id="nav-incluso" role="tab" aria-controls="tab-incluso" tabindex="-1" aria-selected="false" data-tab="tab-incluso">
+          2. O que está Incluso
+        </button>
+        <button type="button" class="tab-btn" id="nav-local" role="tab" aria-controls="tab-local" tabindex="-1" aria-selected="false" data-tab="tab-local">
+          3. Chegada, Mapa &amp; Arena
+        </button>
+        <button type="button" class="tab-btn" id="nav-alertas" role="tab" aria-controls="tab-alertas" tabindex="-1" aria-selected="false" data-tab="tab-alertas">
+          4. Alertas &amp; Oficial
+        </button>
+      </div>
+
+      <div id="tab-simulador" class="tab-panel active" role="tabpanel" aria-labelledby="nav-simulador" tabindex="0">
+        <div class="sim-layout">
+          <article class="card">
+            <h3>Simulador de Investimento por Atleta</h3>
+            <p class="card-sub">Selecione cada opção na ordem abaixo. Veja os valores em dólar e em reais. O câmbio usado aparece no campo abaixo.</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="simHotel">1. Escolha o Hotel (Em Ordem de Categoria)</label>
+                <select id="simHotel" class="field-control">
+                  <option value="cat1">Categoria 1 — Hotel Zlatibor</option>
+                  <option value="cat2">Categoria 2 — Hotel Mona &amp; Hotel Buket</option>
+                  <option value="cat3" selected>Categoria 3 — Hotel TRK Zlatibor (na arena)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="simRoom">2. Escolha o Tipo de Quarto (Por Pessoa)</label>
+                <select id="simRoom" class="field-control"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="simNights">3. Escolha o Período / Diárias</label>
+                <select id="simNights" class="field-control">
+                  <option value="11" selected>11 diárias (14 a 25 Setembro — Data Principal)</option>
+                  <option value="10">10 diárias (simulação)</option>
+                  <option value="12">12 diárias (simulação)</option>
+                  <option value="14">14 diárias (simulação)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label>4. Câmbio usado no cálculo</label>
+                <div class="fx-auto-box">
+                  <strong id="fxCardVal">US$ 1,00 = R$ 5,60</strong>
+                  <span id="fxCardSource">Buscando cotação do dia…</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside id="receiptCard" class="receipt-card" aria-live="polite">
+            <div class="receipt-header">
+              <span class="receipt-badge">Resumo Individual (Por Pessoa)</span>
+              <h3 id="resTitle">Categoria 3 • Hotel TRK Zlatibor — Quarto Quádruplo</h3>
+            </div>
+
+            <div class="receipt-lines">
+              <div class="r-line">
+                <div class="r-line-label">
+                  Diária Hospedagem + Full Board
+                  <small>Valor individual por dia</small>
+                </div>
+                <div class="r-line-val">
+                  <span id="resDailyBrl">R$ 672,00</span>
+                  <small id="resDailyUsd">US$ 120 / dia</small>
+                </div>
+              </div>
+
+              <div class="r-line">
+                <div class="r-line-label">
+                  Total Hospedagem (<span id="resNightsLabel">11 diárias</span>)
+                  <small>Acomodação + 3 refeições/dia</small>
+                </div>
+                <div class="r-line-val">
+                  <span id="resStayBrl">R$ 7.392,00</span>
+                  <small id="resStayUsd">US$ 1.320</small>
+                </div>
+              </div>
+
+              <div class="r-line">
+                <div class="r-line-label">
+                  Taxa Comitê Organizador (OC)
+                  <small>Pagamento único obrigatório ao LOC</small>
+                </div>
+                <div class="r-line-val">
+                  <span id="resOcBrl">R$ 448,00</span>
+                  <small>US$ 80</small>
+                </div>
+              </div>
+
+              <div class="r-line">
+                <div class="r-line-label">
+                  Taxa ICSD (OMS)
+                  <small>Pagamento único obrigatório ao LOC</small>
+                </div>
+                <div class="r-line-val">
+                  <span id="resIcsdBrl">R$ 224,00</span>
+                  <small>US$ 40</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="receipt-total-box">
+              <div>
+                <div class="total-title">Subtotal do pacote e taxas (por pessoa)</div>
+                <div class="total-brl" id="resGrandBrl">R$ 8.064,00</div>
+              </div>
+              <div class="total-usd" id="resGrandUsd">US$ 1.440</div>
+            </div>
+
+            <div class="included-mini" aria-live="polite">
+              <strong>Estimativa completa da viagem por atleta</strong><br>
+              <strong id="travelSummary"></strong><br>
+              <a href="#extras-title">Ver passagem, seguro e outros gastos</a>
+            </div>
+            <div class="included-mini">
+              <strong>Já está incluso neste valor final:</strong>
+              Hospedagem + Café da manhã, Almoço e Jantar (Full Board) + Transfer Aeroporto (BEG) + Shuttle local + Kit de boas-vindas + Mapa + Cerimônias de Abertura e Encerramento + Taxas OC e ICSD.
+            </div>
+          </aside>
+        </div>
+
+        <article class="card" aria-labelledby="extras-title">
+          <h3 id="extras-title">Orçamento completo da viagem</h3>
+          <p class="card-sub">Valores iniciais de simulação em reais por atleta. O cálculo soma o pacote e as taxas acima. Refeições e traslados incluídos no pacote já estão contabilizados. Confirme com a delegação a cobrança por diária e as datas do itinerário.</p>
+          <div class="form-grid" id="travelExtras">
+            <div class="field-group"><label for="travelAir">Passagem de ida e volta (R$)</label><input class="field-control" type="number" min="0" step="0.01" id="travelAir" value="6000"></div>
+            <div class="field-group"><label for="travelInsurance">Seguro (R$)</label><input class="field-control" type="number" min="0" step="0.01" id="travelInsurance" value="280"></div>
+            <div class="field-group"><label for="travelDocs">Documentos (R$)</label><input class="field-control" type="number" min="0" step="0.01" id="travelDocs" value="250"></div>
+            <div class="field-group"><label for="travelBags">Bagagem, lavanderia e extras (R$)</label><input class="field-control" type="number" min="0" step="0.01" id="travelBags" value="450"></div>
+            <div class="field-group"><label for="travelReserve">Reserva para imprevistos (%)</label><input class="field-control" type="number" min="0" step="0.01" id="travelReserve" value="10"></div>
+            <div class="field-group"><label for="travelSupport">Apoio individual confirmado (R$)</label><input class="field-control" type="number" min="0" step="0.01" id="travelSupport" value="0"></div>
+          </div>
+          <p><strong>Estimativa da viagem por atleta</strong> <output id="travelTotal" aria-live="polite"></output></p>
+        </article>
+
+        <article class="card">
+          <h3>Tabela Comparativa de Diárias (Categoria 1 → 3)</h3>
+          <p class="card-sub">Valores simulados por pessoa e por diária. A delegação deve confirmar a unidade de cobrança.</p>
+          <div id="hotelCards" class="hotel-cards"></div>
+          <div class="table-wrap hotel-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoria / Hotel</th>
+                  <th>Single (1 pessoa)</th>
+                  <th>Duplo (p/ pessoa)</th>
+                  <th>Triplo (p/ pessoa)</th>
+                  <th>Quádruplo (p/ pessoa)</th>
+                </tr>
+              </thead>
+              <tbody id="ratesTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="tab-incluso" class="tab-panel" role="tabpanel" aria-labelledby="nav-incluso" tabindex="0">
+        <article class="card">
+          <div class="checklist-header">
+            <div>
+              <h3>Os 10 Itens Inclusos no Pacote Oficial</h3>
+              <p class="card-sub">Toque em cada item para marcar como conferido na sua preparação:</p>
+            </div>
+            <span id="checkCounter" class="progress-pill">0 / 10 conferidos</span>
+          </div>
+          <ul id="athleteChecklist" class="checklist">
+            <li data-num="1"><span class="check-dot">1</span> Hospedagem Oficial</li>
+            <li data-num="2"><span class="check-dot">2</span> Café da Manhã</li>
+            <li data-num="3"><span class="check-dot">3</span> Almoço</li>
+            <li data-num="4"><span class="check-dot">4</span> Jantar (Full Board)</li>
+            <li data-num="5"><span class="check-dot">5</span> Shuttle Local</li>
+            <li data-num="6"><span class="check-dot">6</span> Kit de Boas-vindas</li>
+            <li data-num="7"><span class="check-dot">7</span> Transfer de Aeroporto (BEG)</li>
+            <li data-num="8"><span class="check-dot">8</span> Mapa da Cidade</li>
+            <li data-num="9"><span class="check-dot">9</span> Cerimônia de Abertura</li>
+            <li data-num="10"><span class="check-dot">10</span> Cerimônia de Encerramento</li>
+          </ul>
+        </article>
+
+        <div class="grid-2">
+          <article class="alert-card warning">
+            <span class="alert-tag">Não Incluso no Pacote</span>
+            <h3>Lavanderia de Uniformes</h3>
+            <p>
+              O pacote oficial <strong>não inclui lavagem de material esportivo</strong>. O Comitê Organizador
+              enviará posteriormente uma proposta de serviço de lavanderia separada para as delegações.
+            </p>
+          </article>
+
+          <article class="alert-card danger">
+            <span class="alert-tag">Regra para Hotel Externo</span>
+            <h3>Hospedagem Fora da Rede Oficial</h3>
+            <p>
+              Atletas/delegações que não escolherem os hotéis oficiais pagarão <strong>US$ 500 por pessoa</strong>
+              (<strong id="nonOfficialBrl">R$ 2.800,00</strong>) e terão direito <strong>apenas</strong> às
+              cerimônias de Abertura e Encerramento.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           ABA 3:
+           1) Simulação Visual (Brasil -> Avião -> Aeroporto BEG -> Ônibus ~2h15 -> TRK Zlatibor)
+           2) Mapa do Trajeto (Aeroporto BEG -> TRK Zlatibor)
+           3) Vídeo Oficial TRK Zlatibor
+           4) No Final: Fotos TRK Zlatibor — Quadra de Handebol, Quartos & Google
+           ===================================================== -->
+      <div id="tab-local" class="tab-panel" role="tabpanel" aria-labelledby="nav-local" tabindex="0">
+        <article class="card quick-content">
+          <h3>Chegada em três etapas</h3>
+          <ol class="route-steps"><li><strong>Aeroporto</strong><br>Belgrado/Nikola Tesla (BEG)</li><li><strong>Ônibus da organização</strong><br>Belgrado → Zlatibor. Cerca de 215 km.</li><li><strong>Destino</strong><br>TRK Zlatibor · Ulica Sportova b.b, Zlatibor 31315, Sérvia.</li></ol>
+          <p>Confirme com a delegação o ponto de encontro e o hotel de destino.</p>
+        </article>
+        <!-- 1. SIMULAÇÃO VISUAL DA VIAGEM COMPLETA -->
+        <section class="journey-card" aria-label="Simulação visual da viagem dos atletas do Brasil até TRK Zlatibor">
+          <div class="journey-top">
+            <div>
+              <h3>1. Simulação Visual do Translado Oficial</h3>
+              <p class="card-sub">Atletas embarcam no avião do Brasil até Belgrado (Sérvia) e pegam o ônibus oficial até o TRK Zlatibor.</p>
+            </div>
+            <div class="trip-badges">
+              <span class="trip-badge">Aeroporto BEG → TRK Zlatibor: ~215 km</span>
+              <span class="trip-badge green">Tempo de ônibus: ~2 horas e 15 min</span>
+            </div>
+          </div>
+
+          <div class="journey-stage" aria-hidden="true">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Arco de Voo Brasil -> Sérvia -->
+            <svg class="flight-arc-svg" viewBox="0 0 360 120" preserveAspectRatio="none">
+              <path class="flight-arc-path" d="M 10 110 Q 180 -10 350 110"/>
+            </svg>
+
+            <!-- Etiqueta de Duração sobre a estrada BEG -> TRK Zlatibor -->
+            <div class="bus-duration-tag">🚌 ~215 km • Duração: ~2h15min</div>
+
+            <!-- Montanhas de Zlatibor -->
+            <svg class="zlatibor-hills" viewBox="0 0 320 92" preserveAspectRatio="none">
+              <polygon points="30,92 135,18 235,92" fill="#1e293b"/>
+              <polygon points="150,92 250,8 320,92" fill="#334155"/>
+              <polygon points="238,18 250,8 262,19" fill="#f8fafc" opacity="0.75"/>
+            </svg>
+
+            <!-- Ponto 1: Brasil -->
+            <div class="stage-node node-brazil">
+              <div class="node-label">🇧🇷 Brasil</div>
+              <div class="node-dot">🛫</div>
+            </div>
+
+            <!-- Ponto 2: Aeroporto Belgrado (BEG) -->
+            <div class="stage-node node-beg">
+              <div class="node-label">🇷🇸 Aeroporto BEG</div>
+              <div class="node-dot">🛬</div>
+            </div>
+
+            <!-- Ponto 3: TRK Zlatibor -->
+            <div class="stage-node node-trk">
+              <div class="node-label">TRK Zlatibor</div>
+              <div class="node-dot">🤾</div>
+            </div>
+
+            <!-- Atletas Embarcando no Brasil -->
+            <div class="athletes-group athletes-br">
+              <svg width="44" height="36" viewBox="0 0 44 36">
+                <circle cx="11" cy="7" r="4.5" fill="#fde047"/>
+                <rect x="6" y="13" width="10" height="12" rx="3" fill="#facc15"/>
+                <line x1="8" y1="25" x2="7" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <line x1="14" y1="25" x2="15" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="28" cy="8" r="4.5" fill="#fde047"/>
+                <rect x="23" y="14" width="10" height="11" rx="3" fill="#16a34a"/>
+                <line x1="25" y1="25" x2="24" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                <line x1="31" y1="25" x2="32" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                <rect x="35" y="21" width="6" height="12" rx="1.5" fill="#38bdf8"/>
+              </svg>
+            </div>
+
+            <!-- Avião Voando para Frente (Bico apontando para a direita: Brasil -> Sérvia) -->
+            <div class="plane-mover">
+              <svg viewBox="0 0 90 44" width="72" height="36">
+                <!-- Cauda vertical traseira (esquerda) -->
+                <path d="M12 20 L6 8 L15 8 L23 20 Z" fill="#0284c7"/>
+                <!-- Asa traseira superior -->
+                <path d="M36 19 L26 6 L34 6 L49 19 Z" fill="#bae6fd"/>
+                <!-- Fuselagem principal com bico apontando para a direita -->
+                <path d="M10 20 L66 20 Q82 20 86 24.5 Q82 28 66 28 L14 28 Q8 28 10 20 Z"
+                      fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
+                <!-- Asa dianteira inferior -->
+                <path d="M38 26 L28 38 L36 38 L52 26 Z" fill="#38bdf8"/>
+                <!-- Janela da cabine (direita) -->
+                <path d="M70 21.5 L78 21.5 Q81 23 79 24.5 L70 24.5 Z" fill="#0f172a"/>
+                <!-- Janelas de passageiros -->
+                <circle cx="60" cy="23.5" r="1.5" fill="#0284c7"/>
+                <circle cx="54" cy="23.5" r="1.5" fill="#0284c7"/>
+                <circle cx="48" cy="23.5" r="1.5" fill="#0284c7"/>
+                <circle cx="42" cy="23.5" r="1.5" fill="#0284c7"/>
+              </svg>
+            </div>
+
+            <!-- Atletas Desembarcando em Belgrado indo para o Ônibus -->
+            <div class="athletes-group athletes-beg">
+              <svg width="42" height="36" viewBox="0 0 42 36">
+                <circle cx="11" cy="7" r="4.5" fill="#fde047"/>
+                <rect x="6" y="13" width="10" height="12" rx="3" fill="#facc15"/>
+                <line x1="8" y1="25" x2="6" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <line x1="14" y1="25" x2="16" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="27" cy="8" r="4.5" fill="#fde047"/>
+                <rect x="22" y="14" width="10" height="11" rx="3" fill="#16a34a"/>
+                <line x1="24" y1="25" x2="23" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                <line x1="30" y1="25" x2="31" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Ônibus Oficial (Aeroporto BEG -> TRK Zlatibor) -->
+            <div class="bus-mover">
+              <svg viewBox="0 0 110 50" width="88" height="40">
+                <rect x="4" y="6" width="98" height="32" rx="7" fill="#38bdf8" stroke="#f8fafc" stroke-width="2"/>
+                <rect x="6" y="25" width="94" height="5" fill="#0284c7"/>
+                <rect x="12" y="11" width="14" height="11" rx="2" fill="#0f172a"/>
+                <rect x="30" y="11" width="14" height="11" rx="2" fill="#0f172a"/>
+                <rect x="48" y="11" width="14" height="11" rx="2" fill="#0f172a"/>
+                <rect x="66" y="11" width="14" height="11" rx="2" fill="#0f172a"/>
+                <path d="M84 11 H94 A3 3 0 0 1 97 14 V22 H84 Z" fill="#e0f2fe"/>
+                <rect x="98" y="28" width="4" height="5" rx="1.5" fill="#facc15"/>
+                <g class="bus-wheel">
+                  <circle cx="26" cy="39" r="7.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+                  <circle cx="26" cy="39" r="2.5" fill="#38bdf8"/>
+                </g>
+                <g class="bus-wheel">
+                  <circle cx="80" cy="39" r="7.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+                  <circle cx="80" cy="39" r="2.5" fill="#38bdf8"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Atletas Chegando no TRK Zlatibor -->
+            <div class="athletes-group athletes-trk">
+              <svg width="42" height="36" viewBox="0 0 42 36">
+                <circle cx="12" cy="7" r="4.5" fill="#fde047"/>
+                <rect x="7" y="13" width="10" height="12" rx="3" fill="#facc15"/>
+                <line x1="7" y1="15" x2="2" y2="9" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="9" y1="25" x2="8" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <line x1="15" y1="25" x2="16" y2="34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="28" cy="8" r="4.5" fill="#fde047"/>
+                <rect x="23" y="14" width="10" height="11" rx="3" fill="#16a34a"/>
+                <line x1="25" y1="25" x2="24" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                <line x1="31" y1="25" x2="32" y2="34" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="ground-strip">
+              <div class="ocean-band"></div>
+              <div class="serbia-road">
+                <div class="road-track-base">
+                  <div class="road-track-fill"></div>
+                </div>
+                <div class="road-dashes"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-steps-legend">
+            <div class="j-step">
+              <strong>Etapa 1 • Voo Brasil → Sérvia</strong>
+              <span>Embarque da delegação no Brasil com destino ao Aeroporto Nikola Tesla (BEG), em Belgrado.</span>
+            </div>
+            <div class="j-step">
+              <strong>Etapa 2 • Recepção em Belgrado (BEG)</strong>
+              <span>Voluntários e equipe da SSGS recepcionam os atletas no desembarque para embarque no ônibus oficial.</span>
+            </div>
+            <div class="j-step">
+              <strong>Etapa 3 • Ônibus BEG → TRK Zlatibor</strong>
+              <span>Distância de <strong>~215 km</strong> com tempo médio de duração de <strong>~2 horas e 15 minutos</strong> até o hotel/arena.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MAPA DO TRAJETO: AEROPORTO DE BELGRADO (BEG) -> TRK ZLATIBOR -->
+        <div class="map-container">
+          <div class="map-bar">
+            <div>
+              <h3>2. Mapa do Trajeto: Aeroporto de Belgrado (BEG) → TRK Zlatibor</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted);">Ulica Sportova b.b, Zlatibor 31315, Sérvia • Distância: ~215 km • Duração: ~2h15min</p>
+            </div>
+            <a class="btn-link"
+               href="https://www.google.com/maps/dir/Belgrade+Nikola+Tesla+Airport/TRK+Zlatibor,+Serbia/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Abrir Rota no Google Maps ↗
+            </a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Mapa do Aeroporto Nikola Tesla até TRK Zlatibor"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?saddr=Belgrade+Nikola+Tesla+Airport&daddr=TRK+Zlatibor,+Serbia&output=embed">
+          </iframe>
+        </div>
+
+        <!-- 3. VÍDEO OFICIAL TRK ZLATIBOR -->
+        <article class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <h3>3. Vídeo Oficial: Conheça o TRK Zlatibor por Dentro</h3>
+              <p class="card-sub">O tour apresenta acomodações, ginásio e restaurante. Você também pode consultar as fotos identificadas logo abaixo. A disponibilidade de legendas em português ainda precisa ser verificada.</p>
+            </div>
+            <a class="btn-link"
+               href="https://www.youtube.com/watch?v=J_4u4RBBjCY"
+               target="_blank"
+               rel="noopener noreferrer">
+              Abrir no YouTube ↗
+            </a>
+          </div>
+
+          <div id="trkVideoStage" class="video-stage" role="button" tabindex="0" aria-label="Iniciar vídeo do TRK Zlatibor">
+            <img class="video-thumb"
+                 src="https://i.ytimg.com/vi/J_4u4RBBjCY/hqdefault.jpg"
+                 alt="Prévia do vídeo oficial do TRK Zlatibor">
+            <div class="video-overlay">
+              <div class="yt-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="video-cta-pill">Clique para assistir o tour do TRK Zlatibor</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. NO FINAL: FOTOS TRK ZLATIBOR — QUADRA DE HANDEBOL, QUARTOS & GOOGLE -->
+        <article class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <h3>4. Fotos: TRK Zlatibor — Quadra de Handebol, Quartos &amp; Google</h3>
+              <p class="card-sub">Acesse as fotos oficiais do complexo ou as fotos reais postadas no Google Maps.</p>
+            </div>
+            <div class="btn-group">
+              <a class="btn-link"
+                 href="https://trkzlatibor.rs/en/facilities"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Fotos Site Oficial TRK ↗
+              </a>
+              <a class="btn-link secondary"
+                 href="https://www.google.com/maps/search/?api=1&query=TRK+Zlatibor+Serbia&query_place_id=ChIJaT1xk4YvWEcRx9O--cUT_g8"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Fotos no Google Maps (4.5★) ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="trk-gallery">
+            <a class="trk-photo-card"
+               href="https://trkzlatibor.rs/en/facilities"
+               target="_blank"
+               rel="noopener noreferrer">
+              <div class="trk-photo-box">
+                <span class="trk-photo-tag">Quadra de Handebol</span>
+                <img src="https://trkzlatibor.rs/wp-content/uploads/2021/03/sportska-hala-trk-zlatibor.jpg"
+                     alt="Ginásio Poliesportivo e Quadra de Handebol do TRK Zlatibor"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display:none; flex-direction:column; align-items:center; gap:0.4rem; padding:1.25rem; text-align:center; color:var(--accent-sky);">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <strong style="font-size:0.9rem;">Ver Quadra de Handebol ↗</strong>
+                </div>
+              </div>
+              <div class="trk-photo-info">
+                <strong>Ginásio Poliesportivo (Sports Hall)</strong>
+                <span>Quadra oficial coberta com arquibancadas e vestiários exclusivos por país.</span>
+              </div>
+            </a>
+
+            <a class="trk-photo-card"
+               href="https://trkzlatibor.rs/en/facilities"
+               target="_blank"
+               rel="noopener noreferrer">
+              <div class="trk-photo-box">
+                <span class="trk-photo-tag">Quartos &amp; Hospedagem</span>
+                <img src="https://trkzlatibor.rs/wp-content/uploads/2021/03/smestaj-trk-zlatibor.jpg"
+                     alt="Quartos e acomodações do Hotel TRK Zlatibor"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display:none; flex-direction:column; align-items:center; gap:0.4rem; padding:1.25rem; text-align:center; color:var(--accent-emerald);">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/>
+                    <path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
+                    <line x1="2" y1="18" x2="22" y2="18"/>
+                  </svg>
+                  <strong style="font-size:0.9rem;">Ver Fotos dos Quartos ↗</strong>
+                </div>
+              </div>
+              <div class="trk-photo-info">
+                <strong>Acomodações Hotel TRK Zlatibor</strong>
+                <span>Quartos Single, Duplo, Triplo e Quádruplo integrados ao complexo esportivo.</span>
+              </div>
+            </a>
+
+            <a class="trk-photo-card"
+               href="https://www.google.com/maps/search/?api=1&query=TRK+Zlatibor+Serbia&query_place_id=ChIJaT1xk4YvWEcRx9O--cUT_g8"
+               target="_blank"
+               rel="noopener noreferrer">
+              <div class="trk-photo-box">
+                <span class="trk-photo-tag">Google Maps • 755 Avaliações</span>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:0.4rem; padding:1.25rem; text-align:center; color:var(--accent-amber);">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+                    <circle cx="12" cy="11" r="2.5"/>
+                  </svg>
+                  <strong style="font-size:0.9rem;">Abrir Fotos &amp; Avaliações no Google ↗</strong>
+                </div>
+              </div>
+              <div class="trk-photo-info">
+                <strong>Fotos Reais de Visitantes (Google)</strong>
+                <span>Veja fotos externas, fachada, restaurante e comentários de atletas no Google Maps.</span>
+              </div>
+            </a>
+          </div>
+
+          <div style="padding-top:0.5rem; border-top:1px solid var(--border);">
+            <p class="card-sub" style="margin-bottom:0.6rem;">Facilidades disponíveis no complexo TRK Zlatibor:</p>
+            <ul class="pill-list">
+              <li>Ginásio Poliesportivo (Sports Hall)</li>
+              <li>Academia (Fitness Center)</li>
+              <li>Restaurante</li>
+              <li>Salas de Reunião Gratuitas</li>
+              <li>Wi-Fi Gratuito</li>
+              <li>Vestiários Exclusivos por País</li>
+              <li>Café Bar</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div id="tab-alertas" class="tab-panel" role="tabpanel" aria-labelledby="nav-alertas" tabindex="0">
+        <article class="card quick-content">
+          <h3>Checklist da viagem</h3>
+          <fieldset id="travelChecklist">
+            <legend>Marque o que você já conferiu</legend>
+            <label><input type="checkbox" value="inscricao"> Confirmei quem faz a inscrição e quais documentos entregar</label>
+            <label><input type="checkbox" value="passaporte"> Conferi a validade do passaporte</label>
+            <label><input type="checkbox" value="convocacao"> Recebi a confirmação da convocação</label>
+            <label><input type="checkbox" value="itinerario"> Confirmei embarque, retorno e ponto de encontro</label>
+            <label><input type="checkbox" value="hotel"> Confirmei hotel e valor por atleta</label>
+            <label><input type="checkbox" value="contato"> Salvei um contato escrito da delegação</label>
+          </fieldset>
+          <p id="checklistStatus" class="card-sub" role="status"></p>
+        </article>
+        <article class="alert-card warning">
+          <span class="alert-tag">Prazo Oficial de Inscrição • CBDS</span>
+          <h3>Data Limite de Inscrição: 01 de Fevereiro de 2027</h3>
+          <p>
+            Conforme publicado na página oficial da CBDS (<em>Boletim de informação — 06/10/2026</em>), o prazo
+            para inscrição no Campeonato Mundial de Handebol para Surdos 2027 encerra em
+            <strong>01 de fevereiro de 2027</strong>. Confirme com a comissão quem faz a inscrição, o que o atleta precisa entregar e o prazo da convocação final.
+          </p>
+          <a class="btn-link"
+             style="margin-top:0.4rem;"
+             href="https://cbds.org.br/competicao/2027/1011-campeonato-mundial-de-handebol-para-surdos"
+             target="_blank"
+             rel="noopener noreferrer">
+            Ver Página Oficial na CBDS ↗
+          </a>
+        </article>
+
+        <article class="alert-card danger">
+          <span class="alert-tag">Atenção Crítica • Conferir antes de comprar passagens</span>
+          <h3>Divergência de Datas no PDF Oficial</h3>
+          <p>
+            As páginas 2 a 6 e 8 trazem <strong>14 a 25 de setembro de 2027</strong>. A capa (p. 1) mostra <strong>02 a 14/09</strong> e a página de transporte (p. 7) registra <strong>01 a 11/09</strong>.
+            Aguarde confirmação oficial da CBDS / ICSD antes de emitir passagens aéreas.
+          </p>
+        </article>
+
+        <div class="grid-2">
+          
+
+          <article class="card">
+            <h3>Apoio Institucional &amp; Mídia</h3>
+            <ul class="pill-list">
+              <li>ICSD</li>
+              <li>Sports Association of the Deaf of Serbia (SSGS)</li>
+              <li>Ministério do Esporte da Sérvia</li>
+              <li>Federação de Handebol da Sérvia (RSS)</li>
+              <li>Sportski Savez Srbije</li>
+              <li>Município de Čajetina</li>
+              <li>Cidade de Užice</li>
+              <li>Organização Turística de Zlatibor</li>
+              <li>AD Production</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      World Deaf Handball Championships 2027 • Zlatibor, Sérvia • Guia Informativo para Atletas
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const icsdSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <rect width="200" height="200" fill="#051642"/>
+          <g transform="rotate(0 100 100)" fill="#0d47a1">
+            <path d="M84 82 L63 44 A6.5 6.5 0 0 1 74 37 L92 74 L96 29 A6.5 6.5 0 0 1 109 30 L105 74 L123 36 A6.5 6.5 0 0 1 135 42 L115 80 L137 51 A6.5 6.5 0 0 1 147 59 L121 91 Q102 80 84 82 Z"/>
+          </g>
+          <g transform="rotate(90 100 100)" fill="#facc15">
+            <path d="M84 82 L63 44 A6.5 6.5 0 0 1 74 37 L92 74 L96 29 A6.5 6.5 0 0 1 109 30 L105 74 L123 36 A6.5 6.5 0 0 1 135 42 L115 80 L137 51 A6.5 6.5 0 0 1 147 59 L121 91 Q102 80 84 82 Z"/>
+          </g>
+          <g transform="rotate(180 100 100)" fill="#15803d">
+            <path d="M84 82 L63 44 A6.5 6.5 0 0 1 74 37 L92 74 L96 29 A6.5 6.5 0 0 1 109 30 L105 74 L123 36 A6.5 6.5 0 0 1 135 42 L115 80 L137 51 A6.5 6.5 0 0 1 147 59 L121 91 Q102 80 84 82 Z"/>
+          </g>
+          <g transform="rotate(270 100 100)" fill="#dc2626">
+            <path d="M84 82 L63 44 A6.5 6.5 0 0 1 74 37 L92 74 L96 29 A6.5 6.5 0 0 1 109 30 L105 74 L123 36 A6.5 6.5 0 0 1 135 42 L115 80 L137 51 A6.5 6.5 0 0 1 147 59 L121 91 Q102 80 84 82 Z"/>
+          </g>
+          <circle cx="100" cy="100" r="22" fill="#051642"/>
+        </svg>
+      `.trim();
+
+      const icsdDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icsdSvg);
+      document.querySelectorAll('.js-icsd-logo').forEach(img => { img.src = icsdDataUri; });
+
+      const root = document.documentElement;
+      const storageKey = 'wdhc2027_theme';
+
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        if (isLight) root.setAttribute('data-theme', 'light');
+        else root.removeAttribute('data-theme');
+
+        document.querySelectorAll('.js-theme-icon').forEach(el => { el.textContent = isLight ? '🌙' : '☀️'; });
+        document.querySelectorAll('.js-theme-label').forEach(el => { el.textContent = isLight ? 'Tema Escuro' : 'Tema Claro'; });
+        try { localStorage.setItem(storageKey, theme); } catch (e) {}
+      }
+
+      let saved = 'dark';
+      try { saved = localStorage.getItem(storageKey) || 'dark'; } catch (e) {}
+      applyTheme(saved);
+
+      document.querySelectorAll('.js-theme-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+        });
+      });
+
+      const targetDate = new Date('2027-09-14T09:00:00+02:00').getTime();
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdDays').textContent = String(days);
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const pageIntro = document.getElementById('page-intro');
+      const pageDashboard = document.getElementById('page-dashboard');
+      const introButton = document.getElementById('btnOpenDashboard');
+      const guideTitle = document.getElementById('guide-title');
+      function openPage(page, previous, focusTarget) {
+        previous.classList.remove('is-visible', 'is-active');
+        page.classList.add('is-visible', 'is-active');
+        window.scrollTo(0, 0);
+        focusTarget.focus({preventScroll:true});
+      }
+      introButton.addEventListener('click', () => openPage(pageDashboard, pageIntro, guideTitle));
+      document.getElementById('btnBackIntro').addEventListener('click', () => openPage(pageIntro, pageDashboard, introButton));
+
+      const tabBtns = [...document.querySelectorAll('.tab-btn')];
+      function selectTab(selected) {
+        for (const button of tabBtns) {
+          const active = button === selected;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-selected', String(active));
+          button.tabIndex = active ? 0 : -1;
+          document.getElementById(button.dataset.tab).classList.toggle('active', active);
+        }
+      }
+      tabBtns.forEach((button, index) => {
+        button.addEventListener('click', () => selectTab(button));
+        button.addEventListener('keydown', event => {
+          const next = {ArrowLeft:(index+tabBtns.length-1)%tabBtns.length, ArrowRight:(index+1)%tabBtns.length, Home:0, End:tabBtns.length-1}[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          selectTab(tabBtns[next]);
+          tabBtns[next].focus();
+        });
+      });
+      document.querySelectorAll('[data-go]').forEach(button => {
+        button.addEventListener('click', () => {
+          const selected = tabBtns.find(tab => tab.dataset.tab === button.dataset.go);
+          selectTab(selected);
+          selected.focus({preventScroll:true});
+          document.getElementById('guide-sections').scrollIntoView();
+        });
+      });
+
+      const checks = [...document.querySelectorAll('#travelChecklist input')];
+      const checklistKey = 'wdhc2027_travel_checklist';
+      try {
+        const stored = JSON.parse(localStorage.getItem(checklistKey) || '[]');
+        if (Array.isArray(stored)) checks.forEach(check => {check.checked = stored.includes(check.value);});
+      } catch {}
+      function updateTravelChecklist() {
+        const done = checks.filter(check => check.checked).map(check => check.value);
+        let status = done.length + ' de ' + checks.length + ' itens conferidos.';
+        try { localStorage.setItem(checklistKey, JSON.stringify(done)); }
+        catch { status += ' O progresso vale enquanto esta página estiver aberta.'; }
+        document.getElementById('checklistStatus').textContent = status;
+      }
+      checks.forEach(check => check.addEventListener('change', updateTravelChecklist));
+      updateTravelChecklist();
+
+      const videoStage = document.getElementById('trkVideoStage');
+      function launchTrkVideo() {
+        if (window.location.protocol === 'file:') {
+          window.open('https://www.youtube.com/watch?v=J_4u4RBBjCY', '_blank', 'noopener,noreferrer');
+          return;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/J_4u4RBBjCY?autoplay=1&rel=0&playsinline=1';
+        iframe.title = 'Tour por dentro do Complexo TRK Zlatibor';
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.allowFullscreen = true;
+        videoStage.innerHTML = '';
+        videoStage.appendChild(iframe);
+      }
+
+      videoStage.addEventListener('click', launchTrkVideo);
+      videoStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          launchTrkVideo();
+        }
+      });
+
+      const checklistItems = document.querySelectorAll('#athleteChecklist li');
+      const checkCounter = document.getElementById('checkCounter');
+      checklistItems.forEach(item => {
+        item.addEventListener('click', () => {
+          item.classList.toggle('checked');
+          const dot = item.querySelector('.check-dot');
+          dot.textContent = item.classList.contains('checked') ? '✓' : item.getAttribute('data-num');
+          const done = document.querySelectorAll('#athleteChecklist li.checked').length;
+          checkCounter.textContent = `${done} / ${checklistItems.length} conferidos`;
+        });
+      });
+
+      const hotelCatalog = {
+        cat1: {
+          name: 'Hotel Zlatibor',
+          cat: 'Categoria 1',
+          rooms: {
+            single: { label: 'Quarto Single (1 pessoa)', usd: 190 },
+            double: { label: 'Quarto Duplo (2 pessoas)', usd: 140 }
+          }
+        },
+        cat2: {
+          name: 'Hotel Mona & Hotel Buket',
+          cat: 'Categoria 2',
+          rooms: {
+            single: { label: 'Quarto Single (1 pessoa)', usd: 160 },
+            double: { label: 'Quarto Duplo (2 pessoas)', usd: 120 },
+            triple: { label: 'Quarto Triplo (3 pessoas)', usd: 110 }
+          }
+        },
+        cat3: {
+          name: 'Hotel TRK Zlatibor',
+          cat: 'Categoria 3',
+          rooms: {
+            single: { label: 'Quarto Single (1 pessoa)', usd: 130 },
+            double: { label: 'Quarto Duplo (2 pessoas)', usd: 120 },
+            triple: { label: 'Quarto Triplo (3 pessoas)', usd: 120 },
+            quad:   { label: 'Quarto Quádruplo (4 pessoas)', usd: 120 }
+          }
+        }
+      };
+
+      let liveUsdBrl = 5.60;
+      const simHotel = document.getElementById('simHotel');
+      const simRoom = document.getElementById('simRoom');
+      const simNights = document.getElementById('simNights');
+      const receiptCard = document.getElementById('receiptCard');
+      const animatedValues = {};
+
+      function fmtBRL(val) {
+        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function animateCurrency(elId, targetVal) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const startVal = typeof animatedValues[elId] === 'number' ? animatedValues[elId] : targetVal;
+        animatedValues[elId] = targetVal;
+
+        if (Math.abs(targetVal - startVal) < 0.01) {
+          el.textContent = fmtBRL(targetVal);
+          return;
+        }
+
+        const duration = 420;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = startVal + (targetVal - startVal) * eased;
+          el.textContent = fmtBRL(current);
+          if (t < 1) requestAnimationFrame(tick);
+          else el.textContent = fmtBRL(targetVal);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function populateRooms() {
+        const hotel = hotelCatalog[simHotel.value];
+        const prevRoom = simRoom.value;
+        simRoom.innerHTML = '';
+
+        Object.entries(hotel.rooms).forEach(([key, info]) => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = `${info.label} — US$ ${info.usd}/dia`;
+          simRoom.appendChild(opt);
+        });
+
+        if (hotel.rooms[prevRoom]) {
+          simRoom.value = prevRoom;
+        } else if (hotel.rooms.quad) {
+          simRoom.value = 'quad';
+        }
+      }
+
+      function renderRatesTable(rate) {
+        const tbody = document.getElementById('ratesTableBody');
+        const cols = ['single', 'double', 'triple', 'quad'];
+        tbody.innerHTML = '';
+        document.getElementById('hotelCards').innerHTML = Object.values(hotelCatalog).map(h =>
+          '<article class="hotel-card"><h4>' + h.name + '</h4><ul>' + Object.values(h.rooms).map(room =>
+            '<li>' + room.label + '<br><strong>' + fmtBRL(room.usd * rate) + '</strong> · US$ ' + room.usd + '</li>'
+          ).join('') + '</ul></article>'
+        ).join('');
+
+        Object.values(hotelCatalog).forEach(h => {
+          const tr = document.createElement('tr');
+          let html = `<td><strong>${h.cat} — ${h.name}</strong></td>`;
+
+          cols.forEach(c => {
+            if (h.rooms[c]) {
+              const usd = h.rooms[c].usd;
+              html += `<td><span class="price-brl">${fmtBRL(usd * rate)}</span><span class="price-usd">US$ ${usd}/dia</span></td>`;
+            } else {
+              html += `<td style="color:var(--text-muted)">—</td>`;
+            }
+          });
+
+          tr.innerHTML = html;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function updateSimulation(triggerPop) {
+        const hotel = hotelCatalog[simHotel.value];
+        const room = hotel.rooms[simRoom.value];
+        const nights = parseInt(simNights.value, 10) || 11;
+        const rate = liveUsdBrl;
+
+        const dailyUsd = room.usd;
+        const stayUsd = dailyUsd * nights;
+        const ocUsd = 80;
+        const icsdUsd = 40;
+        const grandUsd = stayUsd + ocUsd + icsdUsd;
+
+        document.getElementById('resTitle').textContent = `${hotel.cat} • ${hotel.name} — ${room.label}`;
+        animateCurrency('resDailyBrl', dailyUsd * rate);
+        document.getElementById('resDailyUsd').textContent = `US$ ${dailyUsd} / dia`;
+
+        document.getElementById('resNightsLabel').textContent = `${nights} diárias`;
+        animateCurrency('resStayBrl', stayUsd * rate);
+        document.getElementById('resStayUsd').textContent = `US$ ${stayUsd.toLocaleString('pt-BR')}`;
+
+        animateCurrency('resOcBrl', ocUsd * rate);
+        animateCurrency('resIcsdBrl', icsdUsd * rate);
+
+        animateCurrency('resGrandBrl', grandUsd * rate);
+        document.getElementById('resGrandUsd').textContent = `Total: US$ ${grandUsd.toLocaleString('pt-BR')} / pessoa`;
+
+        document.getElementById('nonOfficialBrl').textContent = fmtBRL(500 * rate);
+        renderRatesTable(rate);
+        const amount = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+        const travelBase = grandUsd * rate + amount('travelAir') + amount('travelInsurance') + amount('travelDocs') + amount('travelBags');
+        const travelEstimate = fmtBRL(Math.max(0, travelBase * (1 + amount('travelReserve') / 100) - amount('travelSupport')));
+        document.getElementById('travelTotal').value = travelEstimate;
+        document.getElementById('travelSummary').textContent = travelEstimate;
+
+        if (triggerPop && receiptCard) {
+          receiptCard.classList.remove('pop');
+          void receiptCard.offsetWidth;
+          receiptCard.classList.add('pop');
+        }
+      }
+
+      const fxKey = 'wdhc2027_daily_usd_brl';
+      const saoPaulo = 'America/Sao_Paulo';
+      const dayFormat = new Intl.DateTimeFormat('en-CA', {timeZone:saoPaulo, year:'numeric', month:'2-digit', day:'2-digit'});
+      const dateFormat = new Intl.DateTimeFormat('pt-BR', {timeZone:saoPaulo, dateStyle:'short'});
+      const rateFormat = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:4});
+      const validRate = rate => Number.isFinite(rate) && rate > 0;
+      let lastQuote = null;
+      let refreshing = false;
+      let retryAfter = 0;
+      try {
+        const stored = JSON.parse(localStorage.getItem(fxKey));
+        if (validRate(stored?.rate) && Number.isFinite(stored.quotedAt) && typeof stored.day === 'string' && typeof stored.source === 'string') lastQuote = stored;
+      } catch {}
+
+      function displayExchangeRate(quote, status) {
+        if (quote) liveUsdBrl = quote.rate;
+        const text = 'US$ 1 = ' + rateFormat.format(liveUsdBrl);
+        for (const id of ['fxBannerVal','fxCardVal']) document.getElementById(id).textContent = text;
+        const detail = quote
+          ? status + ' · Cotação de ' + dateFormat.format(quote.quotedAt) + ' · ' + quote.source
+          : status + ' · Referência de simulação';
+        for (const id of ['fxBannerTime','fxCardSource']) document.getElementById(id).textContent = detail;
+        updateSimulation(false);
+      }
+
+      async function getQuote(url, parse, source) {
+        const response = await fetch(url, {cache:'no-store',signal:AbortSignal.timeout(8000)});
+        if (!response.ok) throw new Error('Cotação indisponível');
+        const quote = parse(await response.json());
+        if (!validRate(quote.rate) || !Number.isFinite(quote.quotedAt)) throw new Error('Cotação sem valor ou data válidos');
+        return {...quote, source, day:dayFormat.format(new Date())};
+      }
+
+      async function fetchLiveExchangeRate() {
+        if (refreshing || Date.now() < retryAfter) return;
+        if (lastQuote?.day === dayFormat.format(new Date())) {
+          displayExchangeRate(lastQuote, 'Consulta diária concluída');
+          return;
+        }
+        refreshing = true;
+        displayExchangeRate(lastQuote, 'Buscando cotação do dia…');
+        try {
+          let quote;
+          try {
+            quote = await getQuote('https://economia.awesomeapi.com.br/json/last/USD-BRL', data => ({
+              rate:Number(data.USDBRL?.bid),quotedAt:Number(data.USDBRL?.timestamp)*1000
+            }), 'AwesomeAPI');
+          } catch {
+            quote = await getQuote('https://open.er-api.com/v6/latest/USD', data => ({
+              rate:Number(data.rates?.BRL),quotedAt:Number(data.time_last_update_unix)*1000
+            }), 'ExchangeRate-API');
+          }
+          lastQuote = quote;
+          try { localStorage.setItem(fxKey, JSON.stringify(quote)); } catch {}
+          displayExchangeRate(quote, 'Consulta diária concluída');
+        } catch {
+          retryAfter = Date.now() + 300000;
+          displayExchangeRate(lastQuote, lastQuote ? 'Consulta indisponível. Usando a última cotação salva' : 'Consulta indisponível');
+        } finally { refreshing = false; }
+      }
+
+      simHotel.addEventListener('change', () => {
+        populateRooms();
+        updateSimulation(true);
+      });
+      simRoom.addEventListener('change', () => updateSimulation(true));
+      simNights.addEventListener('change', () => updateSimulation(true));
+      document.getElementById('travelExtras').addEventListener('input', () => updateSimulation(false));
+
+      populateRooms();
+      updateSimulation(false);
+      fetchLiveExchangeRate();
+      setInterval(() => {
+        if (!document.hidden && lastQuote?.day !== dayFormat.format(new Date())) fetchLiveExchangeRate();
+      }, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && lastQuote?.day !== dayFormat.format(new Date())) fetchLiveExchangeRate();
+      });
+      window.addEventListener('online', () => {
+        retryAfter = 0;
+        fetchLiveExchangeRate();
+      });
+    })();
+  </script>
+</body>
+</html>
