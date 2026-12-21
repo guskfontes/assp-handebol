@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Copa Select · CBDS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17283b;font:16px/1.5 system-ui,Arial,sans-serif}header{background:#123451;color:white;padding:28px max(20px,calc((100vw - 1050px)/2));border-bottom:5px solid #19b99a}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,40px)}header p{color:#c5d9e6}main{max-width:1090px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid #d5e0e8;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #15334b0a}h2{font-size:21px;margin-bottom:14px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,button{font:inherit}input[type=number],select{width:100%;padding:10px;border:1px solid #a9bbc9;border-radius:8px;background:white;color:#17283b}input[type=range]{width:100%;accent-color:#087d70}button{cursor:pointer;border:1px solid #a9bbc9;border-radius:9px;padding:9px 13px;background:white;color:#123451;font-weight:600}button:hover{background:#e4f3ef}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #008477;outline-offset:2px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.metric{padding:16px;border-radius:13px;background:#e0eaf3}.metric strong{display:block;font-size:clamp(19px,3vw,30px);font-variant-numeric:tabular-nums}.primary{background:#086b60;color:white}.small{font-size:13px;color:#486174}.bar{height:16px;background:#176788;display:flex;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;background:#19b99a}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #dce5ec;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#eaf1f6}tr.selected{background:#d8f3e9;font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.note{background:#fff3d6;border-radius:10px;padding:12px;margin-top:12px;color:#664800}@media(max-width:650px){.grid,.metrics{grid-template-columns:1fr}.card{padding:15px}.metric{padding:12px}}@media print{button,input[type=range]{display:none}body{background:white}.card{box-shadow:none;break-inside:avoid}}
+main{display:flex;flex-direction:column}main>.metrics{order:0}main>.grid{order:1}main>.card{order:2}.metric{border:1px solid #cbdbe7;min-height:100px}.metric.primary{border-color:#086b60}.card{border-radius:18px}.money-input{font:inherit;width:100%;padding:10px 12px;border:1px solid #a9bbc9;border-radius:8px;background:#f8fafc;color:#17283b;font-variant-numeric:tabular-nums}.money-input:focus{background:white}.metric strong{overflow-wrap:anywhere}.dashboard-tag{display:inline-block;margin-top:10px;padding:4px 10px;border:1px solid #ffffff55;border-radius:20px;font-size:13px;color:#e0f5ef!important}
+</style>
+</head>
+<body><div style="padding:12px 20px;background:#102e32;color:#fff;font:14px system-ui"><a href="/assp-handebol/Handebol/" style="color:#8ef0db">← Central Handebol 2027</a> · Versão pública sem dados pessoais de atletas</div>
+<header><p>ASSP · Handebol 2027</p><h1>Copa Select + CBDS</h1><p>Simulador de despesas por atleta</p></header>
+<main><p class="note">Valores de planejamento, não cobranças confirmadas. Apoios dependem de confirmação. Confira o regulamento vigente.</p>
+<div class="grid">
+<section class="card"><h2>1. Despesas</h2>
+<label for="games">Jogos cobrados</label><input id="games" type="number" min="0" max="100" step="1" value="10">
+<label for="ref">Arbitragem por jogo (R$)</label><input id="ref" type="number" min="0" step="0.01" value="250">
+<label for="entry">Inscrição (R$)</label><input id="entry" type="number" min="0" step="0.01" value="2000">
+<label for="extra">Outras despesas da equipe (R$)</label><input id="extra" type="number" min="0" step="0.01" value="0">
+</section>
+<section class="card"><h2>2. Atletas e apoio</h2>
+<label for="ath">Atletas pagantes</label><input id="ath" type="number" min="1" max="1000" step="1" value="24"><input id="slider" aria-label="Quantidade de atletas" type="range" min="1" max="50" value="24">
+<label for="mode">Apoio da CBDS</label><select id="mode"><option value="none">Sem apoio</option><option value="entry">Paga inscrição</option><option value="ref">Paga arbitragem</option><option value="both">Paga inscrição e arbitragem</option><option value="percent">Percentual de inscrição + arbitragem</option><option value="cash">Valor fixo em reais</option></select>
+<div id="percentBox" hidden><label for="percent">Percentual de apoio (%)</label><input id="percent" type="number" min="0" max="100" value="50"></div>
+<div id="cashBox" hidden><label for="cash">Apoio em reais (inscrição e arbitragem)</label><input id="cash" type="number" min="0" step="0.01" value="1000"></div>
+<div class="actions"><button id="reset" type="button">Restaurar valores</button><button type="button" id="print">Imprimir</button></div>
+</section></div>
+<div class="metrics" aria-live="polite"><div class="metric"><span>Total da equipe</span><strong id="total"></strong></div><div class="metric"><span>Apoio CBDS</span><strong id="support"></strong></div><div class="metric primary"><span>Por atleta</span><strong id="per"></strong></div></div>
+<section class="card"><h2>3. Distribuição dos custos</h2><div id="detail"></div><div class="bar"><span id="barSupport"></span></div><p class="small" id="balance"></p><div class="note">A súmula permite até 18 atletas por jogo. A divisão entre todos os pagantes depende do acordo do elenco. Multas por W.O. não estão incluídas automaticamente.</div></section>
+<section class="card"><h2>4. Compare quantidades</h2><p class="small">A tabela usa os custos e o tipo de apoio selecionados acima.</p><div class="tablewrap"><table><thead><tr><th>Atletas</th><th>Por atleta</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="card"><h2>5. Compare apoio da CBDS</h2><div class="tablewrap"><table><thead><tr><th>Modalidade</th><th>Apoio</th><th>Por atleta</th></tr></thead><tbody id="scenarios"></tbody></table></div><p class="small">As despesas extras continuam por conta da equipe. Os valores individuais são arredondados para centavos.</p></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=(id,max=1e9)=>Math.min(max,Math.max(0,el(id).classList.contains('money-input') ? parseBRL(el(id).value) : Number(el(id).value)||0));
+function render(){
+ const games=Math.floor(num('games',100)), ref=num('ref')*games, entry=num('entry'), extra=num('extra'), base=entry+ref, total=base+extra, athletes=Math.max(1,Math.floor(num('ath',1000))), mode=el('mode').value;
+ const supportFor=m=>Math.min(base,({none:0,entry:entry,ref:ref,both:base,percent:base*num('percent',100)/100,cash:num('cash')})[m]||0);
+ const support=supportFor(mode), balance=Math.max(0,total-support);
+ el('percentBox').hidden=mode!=='percent';el('cashBox').hidden=mode!=='cash';
+ el('total').textContent=money(total);el('support').textContent=money(support);el('per').textContent=money(balance/athletes);
+ el('detail').textContent=`Inscrição ${money(entry)} · Arbitragem ${money(ref)} (${games} jogos) · Extras ${money(extra)}`;
+ el('barSupport').style.width=(total?100*support/total:0)+'%';
+ el('balance').textContent=`Equipe paga ${money(balance)} · Verde = CBDS · Azul = equipe`;
+ const counts=[...new Set([18,20,22,24,25,30,athletes])].sort((a,b)=>a-b);
+ el('rows').innerHTML=counts.map(n=>`<tr class="${n===athletes?'selected':''}"><td>${n}</td><td>${money(balance/n)}</td></tr>`).join('');
+ const modes=[['Sem apoio','none'],['Inscrição','entry'],['Arbitragem','ref'],['Inscrição + arbitragem','both'],['25% da base','quarter'],['50% da base','half'],['75% da base','three']];
+ el('scenarios').innerHTML=modes.map(([label,m])=>{const s=({quarter:base*.25,half:base*.5,three:base*.75})[m]??supportFor(m);return `<tr><td>${label}</td><td>${money(s)}</td><td>${money((total-s)/athletes)}</td></tr>`}).join('');
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{if(e.id==='slider')el('ath').value=e.value;if(e.id==='ath')el('slider').value=e.value;render()}));
+el('reset').onclick=()=>{Object.entries({games:10,ref:250,entry:2000,extra:0,ath:24,slider:24,mode:'none',percent:50,cash:1000}).forEach(([id,v])=>el(id).value=v);render()};
+el('print').onclick=()=>window.print();render();
+</script>
+<script>
+function parseBRL(value){
+ const clean=String(value).replace(/[^0-9,.]/g,'');
+ if(clean.includes(',')) return Number(clean.replace(/\./g,'').replace(',','.'))||0;
+ return Number(clean)||0;
+}
+const moneyFields=['ref','entry','extra','cash'];
+function formatField(field){field.value=money(parseBRL(field.value));}
+moneyFields.forEach(id=>{
+ const field=el(id);
+ field.type='text';field.inputMode='decimal';field.classList.add('money-input');
+ formatField(field);
+ field.addEventListener('focus',()=>{
+  const n=parseBRL(field.value);
+  field.value=n.toLocaleString('pt-BR',{useGrouping:false,maximumFractionDigits:2});
+  field.select();
+ });
+ field.addEventListener('blur',()=>{formatField(field);render();});
+});
+const resetOriginal=el('reset').onclick;
+el('reset').onclick=()=>{resetOriginal();moneyFields.forEach(id=>formatField(el(id)));render();};
+const tag=document.createElement('p');tag.className='dashboard-tag';tag.textContent='Dashboard financeiro · Simulação editável';document.querySelector('header').appendChild(tag);
+render();
+</script>
+</body>
+</html>
