@@ -30,7 +30,8 @@
     @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.topbar nav{display:none}.topbar .wrap{justify-content:space-between}.hero{padding-top:38px}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(7,20,38,.96);backdrop-filter:blur(15px);border-top:1px solid #294762;padding:6px 5px calc(6px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:transparent;color:#9fb4c8;padding:8px 2px;font-size:10px;font-weight:800}.mobile-nav b{font-size:18px;display:block;color:#dceeff}.mobile-nav button.active{color:#fff}.mobile-nav button.active b{color:var(--orange)}main{padding-bottom:110px}}
     @media(max-width:560px){.wrap{width:min(100% - 20px,1180px)}.metrics{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:15px;min-height:128px}.metric strong{font-size:31px}.card{padding:16px}.section-head{align-items:start;flex-direction:column}.team-switch{width:100%}.filters>*{width:100%}h1{font-size:42px}.hero-actions .btn{flex:1}.notice{font-size:14px}}
     @media print{body{background:#fff;color:#101828}.topbar,.mobile-nav,.hero-actions,.filters,.team-switch{display:none!important}.wrap{width:100%}.hero{padding:20px 0}.hero h1{font-size:35px}.lead,.section-head p,.privacy{color:#475467}.section{display:block!important;break-before:page}.section:first-of-type{break-before:auto}.metric,.card,.table-wrap{box-shadow:none;background:#fff;color:#101828;border:1px solid #ccd5df}.table th{background:#eaf0f5;color:#344054}.table td{border-color:#ddd}.tag{border:1px solid #999;color:#222;background:#fff}.only-print{display:block}}
-  </style>
+  .sheet-actions,.sheet-toolbar,.sheet-tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.sheet-tabs{max-height:190px;overflow:auto;padding:6px;border:1px solid #b8c9cb;border-radius:12px}.sheet-tabs button{border:1px solid #7b9aa0;background:#fff;color:#17313a;border-radius:9px;padding:9px 12px;cursor:pointer}.sheet-tabs button[aria-selected="true"]{background:#087d70;color:#fff}.sheet-toolbar input{display:block;min-width:min(340px,70vw);padding:9px}.sheet-grid{overflow:auto;max-height:65vh;border:1px solid #b8c9cb;border-radius:12px}.sheet-table{border-collapse:separate;border-spacing:0;font-size:14px}.sheet-table th,.sheet-table td{border:1px solid #d4e1e3;min-width:145px;max-width:300px;padding:4px;vertical-align:top;background:#fff}.sheet-table thead th{position:sticky;top:0;z-index:2;background:#173e46;color:#fff}.sheet-table th:first-child{position:sticky;left:0;z-index:3;min-width:82px}.sheet-table td textarea{width:100%;min-height:42px;max-height:130px;resize:vertical;border:1px solid transparent;padding:6px;background:transparent;color:#172b32;font:inherit}.sheet-table td textarea:focus{outline:2px solid #087d70;background:#f0fffa}.sheet-table .row-tools{display:flex;gap:4px;align-items:center}.sheet-table .row-tools button{padding:3px 7px;cursor:pointer}.sheet-table .row-tools button:disabled{opacity:.45}.sheet-table tr.matched td{background:#f0faf6}.sheet-table tr[data-row="new"] td{background:#f5fbfe}.sheet-actions .btn:disabled,.sheet-toolbar .btn:disabled{opacity:.5;cursor:not-allowed}
+</style>
 </head>
 <body><div style="padding:12px 20px;background:#102e32;color:#fff;font:14px system-ui"><a href="/assp-handebol/Handebol/" style="color:#8ef0db">← Central Handebol 2027</a> · Versão pública sem dados pessoais de atletas</div>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -45,12 +46,23 @@
     <span class="eyebrow"><i class="dot"></i> Projeto ASSP Handebol 2027</span>
     <h1>Informação clara.<br>Equipe mais forte.</h1>
     <p class="lead">Um painel simples para acompanhar elenco, convocação, documentos, uniformes, viagens e o apoio que a ASSP está organizando.</p>
-    <div class="hero-actions"><button class="btn primary" data-go="convocacao">Ver convocação</button><button class="btn" data-go="elenco">Consultar elenco</button><button class="btn" id="import-btn">⬆ Importar XLSX</button><button class="btn" onclick="window.print()">Imprimir / salvar PDF</button><input id="xlsx-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
+    <div class="hero-actions"><button class="btn primary" data-go="planilha">Explorar planilha completa</button><button class="btn" data-go="convocacao">Ver convocação</button><button class="btn" data-go="elenco">Consultar elenco</button><button class="btn" id="import-btn">⬆ Importar XLSX</button><button class="btn" onclick="window.print()">Imprimir / salvar PDF</button><input id="xlsx-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
     <div id="import-status" class="import-status" role="status" aria-live="polite"></div>
   </div>
 
   <main id="conteudo" class="wrap">
     <div class="notice"><span>ℹ️</span><div><b>Importante:</b> o calendário oficial de 2027, os locais, o CT e os técnicos ainda precisam ser confirmados. Esta cópia pública começa sem atletas. A importação XLSX é temporária, somente neste navegador: não publica nem sincroniza dados. Fechar ou recarregar descarta a importação.</div></div>
+
+    <section id="planilha" class="section" aria-labelledby="t-planilha">
+      <div class="section-head"><div><h2 id="t-planilha">Planilha completa · edição local</h2><p>Importe o XLSX de Gestão de Equipes para visualizar as abas e editar células diretamente nesta sessão.</p></div><span class="tag info" id="sheet-count">Nenhum arquivo aberto</span></div>
+      <p class="privacy"><b>Privacidade:</b> os dados ficam apenas na memória deste navegador. O site não recebe nem sincroniza a planilha. Antes de fechar, baixe um backup JSON ou CSV. Não use computador compartilhado; limpar a página apaga as alterações não exportadas.</p>
+      <p class="privacy"><b>Limite importante:</b> esta visualização mostra valores em cache das fórmulas do Excel, mas não recalcula fórmulas, macros, mesclagens ou formatação. Alterações aqui não modificam o XLSX original. Use o Excel para cálculos oficiais.</p>
+      <div class="sheet-actions"><button class="btn primary" id="sheet-import" type="button">⬆ Importar XLSX</button><button class="btn" id="sheet-backup" type="button" disabled>⬇ Backup JSON de todas as abas</button><button class="btn" id="sheet-csv" type="button" disabled>⬇ CSV da aba</button><button class="btn" id="sheet-restore" type="button">↺ Abrir backup JSON</button><input id="backup-input" type="file" accept="application/json,.json" hidden></div>
+      <div id="sheet-status" class="privacy" role="status" aria-live="polite">Nenhuma planilha carregada. Clique em “Importar XLSX”.</div>
+      <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Abas da planilha"></div>
+      <div class="sheet-toolbar"><label>Buscar na aba <input id="sheet-search" type="search" placeholder="Nome, posição, competição…" disabled></label><button class="btn" id="sheet-add" type="button" disabled>＋ Adicionar linha</button><span id="sheet-meta"></span></div>
+      <div class="sheet-grid" tabindex="0"><table class="sheet-table"><thead id="sheet-head"></thead><tbody id="sheet-body"></tbody></table></div>
+    </section>
 
     <section id="visao" class="section active" aria-labelledby="t-visao">
       <div class="section-head"><div><h2 id="t-visao">Visão geral</h2><p>Resumo rápido para ninguém ficar perdido no contra-ataque.</p></div><span id="updated-date" class="tag info">Modelo público · sem elenco</span></div>
@@ -152,7 +164,7 @@
   <footer class="footer"><div class="wrap"><span>ASSP • Handebol 2027</span><span>Modelo público sem elenco • importação local e temporária</span></div></footer>
 
   <script>
-    const pages=[['visao','Visão geral','⌂'],['convocacao','Convocação','✓'],['elenco','Elenco','♟'],['apoio','Apoio ASSP','◆'],['viagem','Viagem','✈'],['regras','Regras','!'],['duvidas','Dúvidas','?']];
+    const pages=[['planilha','Planilha completa','▦'],['visao','Visão geral','⌂'],['convocacao','Convocação','✓'],['elenco','Elenco','♟'],['apoio','Apoio ASSP','◆'],['viagem','Viagem','✈'],['regras','Regras','!'],['duvidas','Dúvidas','?']];
     let roster={masculino:[],feminino:[]};
     let conv={masculino:[],feminino:[]};
     let rosterTeam='masculino',convTeam='masculino';
@@ -178,13 +190,66 @@
     function rosterFrom(rows){const list=records(rows,'Nome completo');if(!list)return null;return list.filter(r=>pick(r,'Nome completo')).map(r=>[pick(r,'Nome completo'),pick(r,'Posição')||'A definir',pick(r,'Número da camisa'),pick(r,'Tamanho da camisa'),pick(r,'Tamanho do calção'),pick(r,'Status da documentação')||'Pendente',pick(r,'CT'),pick(r,'Técnico')])}
     function convFrom(rows){const list=records(rows,'Nome do atleta');if(!list)return null;return list.filter(r=>pick(r,'Nome do atleta')&&norm(pick(r,'Situação'))==='convocado').map(r=>[pick(r,'Nome do atleta'),pick(r,'Posição')||'A definir',pick(r,'Número da camisa'),pick(r,'Situação'),pick(r,'Confirmação do atleta')||'Pendente',pick(r,'Documentação conferida')||'Pendente',pick(r,'Passagem emitida')||'Pendente',pick(r,'Hotel confirmado')||'Pendente',pick(r,'CT'),pick(r,'Técnico')])}
     function importMessage(type,title,detail){const box=document.querySelector('#import-status');box.className=`import-status show ${type}`;box.innerHTML=`<span>${type==='success'?'✅':'⚠️'}</span><div><strong>${safe(title)}</strong><small>${safe(detail)}</small></div>`}
-    async function importXlsx(file){if(!file)return;try{importMessage('','Lendo a planilha…','O arquivo permanece neste navegador e não é enviado para a internet.');const sheets=await readWorkbook(file);const needed=[['masculino','ELENCO MASCULINO',rosterFrom,roster],['feminino','ELENCO FEMININO',rosterFrom,roster],['masculino','CONVOCAÇÃO MASCULINA',convFrom,conv],['feminino','CONVOCAÇÃO FEMININA',convFrom,conv]];const missing=[];for(const [team,name,parser,target] of needed){const rows=findSheet(sheets,name),parsed=rows&&parser(rows);if(!parsed)missing.push(name);else target[team]=parsed}renderRoster();renderConv();updateSummary();document.querySelector('#updated-date').textContent=`Atualizado em ${new Date().toLocaleDateString('pt-BR')}`;if(missing.length)importMessage('error','Importação parcial',`Não foi possível ler: ${missing.join(', ')}. As outras informações foram atualizadas.`);else importMessage('success','Dashboard atualizado',`${file.name} importado: ${roster.masculino.length+roster.feminino.length} atletas e ${conv.masculino.length+conv.feminino.length} convocados.`)}catch(error){importMessage('error','Não foi possível importar',error.message||'Verifique se o arquivo está no formato .xlsx e tente novamente.')}finally{document.querySelector('#xlsx-input').value=''}}
+    async function importXlsx(file){if(!file)return;try{importMessage('','Lendo a planilha…','O arquivo permanece neste navegador e não é enviado para a internet.');const sheets=await readWorkbook(file);if(!Object.keys(sheets).length)throw Error('Nenhuma aba legível no XLSX.');openSheets(sheets,file.name);importMessage('success','Planilha completa carregada',`${Object.keys(sheets).length} abas disponíveis para consulta e edição local.`)}catch(error){importMessage('error','Não foi possível importar',error.message||'Verifique se o arquivo está no formato .xlsx e tente novamente.');document.querySelector('#sheet-status').textContent='Erro: '+(error.message||'XLSX inválido')}finally{document.querySelector('#xlsx-input').value=''}}
+    let workbookData=null, currentSheet=null, workbookName='';
+    const sheetIds=['sheet-backup','sheet-csv','sheet-add','sheet-search'];
+    function hasData(row){return row&&row.some(v=>String(v??'').trim())}
+    function cloneRows(rows){return rows.map(r=>Array.isArray(r)?r.map(v=>String(v??'')):[])}
+    function updateDerived(){
+      for(const [team,name,parser,target] of [['masculino','ELENCO MASCULINO',rosterFrom,roster],['feminino','ELENCO FEMININO',rosterFrom,roster],['masculino','CONVOCAÇÃO MASCULINA',convFrom,conv],['feminino','CONVOCAÇÃO FEMININA',convFrom,conv]]){
+        const parsed=parser(findSheet(workbookData,name)||[]);target[team]=parsed||[];
+      }
+      renderRoster();renderConv();updateSummary();document.querySelector('#updated-date').textContent='Visualização local · '+new Date().toLocaleDateString('pt-BR');
+    }
+    function openSheets(sheets,name){
+      workbookData=Object.fromEntries(Object.entries(sheets).map(([key,rows])=>[key,cloneRows(rows)]));workbookName=name;
+      const names=Object.keys(workbookData);currentSheet=names[0];sheetIds.forEach(id=>document.getElementById(id).disabled=false);
+      document.querySelector('#sheet-count').textContent=names.length+' abas carregadas';
+      document.querySelector('#sheet-status').textContent=`${name} · edição local. Faça backup antes de fechar a página.`;
+      updateDerived();renderSheetTabs();renderSheet();go('planilha');
+    }
+    function renderSheetTabs(){
+      const box=document.querySelector('#sheet-tabs');box.replaceChildren();
+      for(const name of Object.keys(workbookData)){
+        const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=name;b.setAttribute('aria-selected',String(name===currentSheet));
+        b.onclick=()=>{currentSheet=name;document.querySelector('#sheet-search').value='';renderSheetTabs();renderSheet()};box.appendChild(b);
+      }
+    }
+    function visibleRows(){
+      const rows=workbookData[currentSheet],query=norm(document.querySelector('#sheet-search').value);
+      return rows.map((row,index)=>({row,index})).filter(({row})=>hasData(row)&&(!query||row.some(v=>norm(v).includes(query))));
+    }
+    function renderSheet(){
+      if(!workbookData)return;
+      const rows=workbookData[currentSheet],shown=visibleRows(),cols=Math.min(80,Math.max(1,...shown.map(({row})=>row.length)));
+      const head=document.querySelector('#sheet-head'),body=document.querySelector('#sheet-body');head.replaceChildren();body.replaceChildren();
+      const tr=document.createElement('tr');const cell=document.createElement('th');cell.textContent='Linha';tr.appendChild(cell);
+      for(let c=0;c<cols;c++){const th=document.createElement('th');let n=c+1,label='';while(n){n--;label=String.fromCharCode(65+n%26)+label;n=Math.floor(n/26)}th.textContent=label;tr.appendChild(th)}head.appendChild(tr);
+      for(const {row,index} of shown){
+        const line=document.createElement('tr');const marker=document.createElement('th');marker.scope='row';marker.className='row-tools';
+        const number=document.createElement('span');number.textContent=String(index+1);marker.appendChild(number);
+        const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Apagar esta linha';del.setAttribute('aria-label',`Apagar linha ${index+1}`);
+        del.onclick=()=>{if(!confirm(`Apagar a linha ${index+1} da aba ${currentSheet}?`))return;rows[index]=[];renderSheet();updateDerived()};marker.appendChild(del);line.appendChild(marker);
+        for(let c=0;c<cols;c++){const td=document.createElement('td'),input=document.createElement('textarea');input.value=String(row[c]??'');input.rows=1;input.setAttribute('aria-label',`Linha ${index+1}, coluna ${tr.children[c+1].textContent}`);
+          input.addEventListener('change',()=>{row[c]=input.value;updateDerived();document.querySelector('#sheet-status').textContent='Alterações locais não exportadas. Baixe um backup JSON antes de sair.'});td.appendChild(input);line.appendChild(td)}body.appendChild(line);
+      }
+      document.querySelector('#sheet-meta').textContent=`${currentSheet}: ${shown.length} linhas exibidas · ${cols} colunas`;
+    }
+    function downloadLocal(name,body,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+    document.querySelector('#sheet-search').addEventListener('input',renderSheet);
+    document.querySelector('#sheet-add').onclick=()=>{const rows=workbookData[currentSheet];let index=rows.findIndex((r,i)=>i>8&&!hasData(r));if(index<0)index=rows.length;rows[index]=['Nova linha'];document.querySelector('#sheet-search').value='';renderSheet();document.querySelector('#sheet-status').textContent='Nova linha local adicionada; faça backup para conservar.'};
+    document.querySelector('#sheet-backup').onclick=()=>downloadLocal('assp-handebol-backup.json',JSON.stringify({format:'assp-handebol-local-v1',name:workbookName,sheets:workbookData},null,2),'application/json');
+    document.querySelector('#sheet-csv').onclick=()=>{const rows=workbookData[currentSheet].filter(hasData),csv='\uFEFF'+rows.map(row=>row.map(v=>{let text=String(v??'');if(/^[\s\r\n]*[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'}).join(';')).join('\r\n');downloadLocal(currentSheet.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.csv',csv,'text/csv;charset=utf-8')};
+    document.querySelector('#sheet-restore').onclick=()=>document.querySelector('#backup-input').click();
+    document.querySelector('#backup-input').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{const saved=JSON.parse(await file.text());if(saved.format!=='assp-handebol-local-v1'||!saved.sheets||typeof saved.sheets!=='object'||!Object.keys(saved.sheets).length||!Object.values(saved.sheets).every(Array.isArray))throw Error('Backup incompatível');openSheets(saved.sheets,saved.name||file.name)}catch(error){document.querySelector('#sheet-status').textContent='Não foi possível abrir o backup: '+error.message}finally{event.target.value=''}};
     document.querySelectorAll('[data-switch="conv"] button').forEach(b=>b.onclick=()=>{convTeam=b.dataset.team;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderConv()});
     document.querySelectorAll('[data-switch="roster"] button').forEach(b=>b.onclick=()=>{rosterTeam=b.dataset.team;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderRoster()});
     ['search','position','doc'].forEach(id=>document.querySelector('#'+id).addEventListener('input',renderRoster));
     document.querySelector('#import-btn').addEventListener('click',()=>document.querySelector('#xlsx-input').click());
+    document.querySelector('#sheet-import').addEventListener('click',()=>document.querySelector('#xlsx-input').click());
     document.querySelector('#xlsx-input').addEventListener('change',event=>importXlsx(event.target.files[0]));
     buildNav();renderConv();renderRoster();updateSummary();if(location.hash&&document.querySelector(location.hash))go(location.hash.slice(1));
   </script>
 </body>
 </html>
+
