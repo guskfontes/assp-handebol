@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Treinos da Seleção · CBDS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f0;color:#172b26;font:16px/1.55 system-ui,sans-serif}header{background:#132a24;color:#fff;border-bottom:5px solid #82dfb0;padding:2rem 0}.wrap{width:min(960px,calc(100% - 28px));margin:auto}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:.45rem 0}h2{margin:0 0 .7rem;font-size:1.35rem}p{margin:.6rem 0}small{color:#aef0cc}section{background:#fff;border:1px solid #d4e0d8;border-radius:14px;padding:1.1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.notice{background:#fff6df;border-left:4px solid #976324;padding:.65rem .8rem}label{display:flex;flex-direction:column;gap:4px;font-weight:600}input{font:inherit;padding:.5rem;border:1px solid #889f93;border-radius:7px;width:100%}output{display:block;font-weight:800;font-size:1.8rem;color:#136044}table{width:100%;border-collapse:collapse}th,td{padding:.45rem;text-align:left;border-bottom:1px solid #d4e0d8}ol{padding-left:1.7rem}.roster{columns:2;column-gap:2rem}.roster li{break-inside:avoid}footer{padding:0 0 1.5rem;color:#3d594d;font-size:.9rem}@media(max-width:480px){.roster{columns:1}}
+</style></head><body><div style="padding:12px 20px;background:#102e32;color:#fff;font:14px system-ui"><a href="/assp-handebol/Handebol/" style="color:#8ef0db">← Central Handebol 2027</a> · Versão pública sem dados pessoais de atletas</div><header><div class="wrap"><small>ASSP · HANDEBOL 2027 · PARA APROVAÇÃO</small><h1>Treinos da Seleção · CBDS</h1><p>CT SBC · preparação e pré-convocação para o Mundial</p></div></header><main class="wrap">
+<section><h2>Seis fases no CT SBC</h2><table><thead><tr><th>Fim de semana</th><th>Programação</th></tr></thead><tbody><tr><td>27 e 28/02</td><td>Fase 1 · horário a confirmar</td></tr><tr><td>27 e 28/03</td><td>Fase 2 · horário a confirmar</td></tr><tr><td>24 e 25/04</td><td>Fase 3 · horário a confirmar</td></tr><tr><td>22 e 23/05</td><td>Fase 4 · horário a confirmar</td></tr><tr><td>19 e 20/06</td><td>Fase 5 · horário a confirmar</td></tr><tr><td>26 e 27/06</td><td>Fase 6 · horário a confirmar</td></tr></tbody></table><p>Planejamento de 2027 sujeito à confirmação da comissão. Horários e endereço exato do CT ainda precisam ser confirmados.</p></section>
+<section><h2>Convocação</h2><p>Listas e avaliações individuais ficam nos canais privados da comissão. Este site não confirma a convocação de atletas.</p></section>
+<section><h2>Simular o custo dos treinos</h2><form id="sim"><div class="grid"><label>Fases<input type="number" min="0" step="1" name="phases" value="6"></label><label>Transporte por fase (R$)<input type="number" min="0" step=".01" name="ride" value="60"></label><label>Alimentação por fase (R$)<input type="number" min="0" step=".01" name="food" value="60"></label><label>Extras por fase (R$)<input type="number" min="0" step=".01" name="extra" value="0"></label></div><p>Total dos treinos por atleta</p><output id="result"></output></form><p>Use o custo do fim de semana inteiro em cada campo.</p></section>
+<section><h2>Próximas ações</h2><ul><li>Confirmar horários e endereço do CT com a comissão.</li><li>Conferir documentos pelo canal privado responsável.</li><li>Acompanhar a convocação final e possíveis fases extras.</li></ul></section><footer>Planejamento de dezembro de 2026 · datas de 2027 a confirmar. Valores editáveis são simulações, não cobranças.</footer></main><script>
+const form=document.querySelector('#sim');
+const output=document.querySelector('#result');
+const amount=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function render(){
+const get=(key)=>Math.max(0,Number(form.elements.namedItem(key).value)||0);
+const result=Math.floor(get('phases'))*(get('ride')+get('food')+get('extra'));
+output.value=result===null?'Informe o número de pagantes':amount.format(result);
+}
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('input',render);
+render();
+</script></body></html>
